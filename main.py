@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: MIT
-"""Write the one-line oversleeping excuse entry deterministically."""
+"""Write the one-line oversleeping excuse entry deterministically.
+
+Entry text lives in entry.txt; validation first, then an unchanged
+write, keeping every run byte-identical.
+"""
 
 import os
 from pathlib import Path
@@ -25,5 +29,6 @@ def main() -> None:
     (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8", newline="")
 
 
+# Guarded entry point: no side effects on import.
 if __name__ == "__main__":
     main()
